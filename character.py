@@ -8,6 +8,7 @@ def create_hero(name, stats):
     }
     return hero
 
+
 def create_mag(name, stats):
     mag = {
         "name": name,
@@ -17,4 +18,3 @@ def create_mag(name, stats):
         "level": stats["level"]
     }
     return mag
-
