@@ -78,3 +78,39 @@ print("Здоров'я:", drako["hp"])
 print("Атака:", drako["attack"])
 print("Захист:", drako["defense"])
 print("Рівень:", drako["level"])
+from character import Hero, Enemy
+
+hero = Hero("Arin", 100, 20)
+enemy = Enemy("Goblin", 60, 10)
+
+inventory = ["Сталевий меч", "Мале зілля"]
+
+for item in inventory:
+    print(f"До інвентаря додано: {item}")
+
+print("\n=== ГЕРОЙ ===")
+hero.show_role()
+print(f"HP: {hero.hp}/{hero.max_hp}; атака: {hero.attack}")
+
+for i, item in enumerate(inventory, 1):
+    print(f"{i}.{item}")
+
+print("\n=== ВИКОРИСТОВУЄМО МЕЧ ===")
+hero.attack += 5
+print(f"{hero.name} отримав +5 до атаки")
+print(f"Нова сила атаки: {hero.attack}")
+
+print("\n=== БИТВА ===")
+
+while hero.is_alive() and enemy.is_alive():
+    hero.attack_target(enemy)
+    print(f"{enemy.name} отримав шкоду: {hero.attack}. HP: {enemy.hp}")
+
+    if enemy.is_alive():
+        enemy.attack_target(hero)
+        print(f"{hero.name} отримав шкоду: {enemy.attack}. HP: {hero.hp}")
+
+if hero.is_alive():
+    print("Перемога!")
+else:
+    print("Поразка!")
